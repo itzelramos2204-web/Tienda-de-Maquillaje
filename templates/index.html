@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tienda de Maquillaje</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #ffd6ec, #e0c3fc);
+}
+
+.navbar {
+    background: #ff4fa3;
+    padding: 15px;
+    text-align: center;
+    color: white;
+    font-size: 20px;
+}
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 10px;
+    margin: 10px 0;
+    box-shadow: 0px 5px 10px rgba(0,0,0,0.1);
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.btn1 { background: #ff4fa3; color: white; }
+.btn2 { background: #c77dff; color: white; }
+.btn3 { background: #ff4d6d; color: white; }
+</style>
+</head>
+
+<body>
+
+<div class="navbar">💄 Beauty Store</div>
+
+<div class="container">
+
+<h2>Agregar Producto</h2>
+<form action="/agregar" method="POST">
+    <input type="text" name="nombre" placeholder="Nombre" required>
+    <input type="text" name="marca" placeholder="Marca" required>
+    <input type="number" name="precio" placeholder="Precio" required>
+    <input type="text" name="categoria" placeholder="Categoría" required>
+    <button class="btn1">Agregar ✨</button>
+</form>
+
+<h2>Productos</h2>
+
+{% for p in productos %}
+<div class="card">
+    <b>{{ p.nombre }}</b><br>
+    {{ p.marca }}<br>
+    ${{ p.precio }} - {{ p.categoria }}
+
+    <br><br>
+
+    <a href="/agregar_carrito/{{ p._id }}">
+        <button class="btn2">🛒 Añadir</button>
+    </a>
+
+    <a href="/eliminar/{{ p._id }}">
+        <button class="btn3">❌ Eliminar</button>
+    </a>
+</div>
+{% endfor %}
+
+<h2>Carrito 🛒</h2>
+
+{% for c in carrito %}
+<div class="card">
+    {{ c.nombre }} - ${{ c.precio }}
+
+    <a href="/eliminar_carrito/{{ c._id }}">
+        <button class="btn3">❌</button>
+    </a>
+</div>
+{% endfor %}
+
+<h3>Total: ${{ total }}</h3>
+
+<a href="/comprar">
+    <button class="btn1">Comprar 💳</button>
+</a>
+
+</div>
+
+</body>
+</html>
